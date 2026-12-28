@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "SmartServe AI Node.js + Express + MongoDB + Socket.IO Backend",
   "main": "dist/index.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "build": "tsc",
@@ -31,6 +34,6 @@
     "@types/node": "^22.10.5",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
-    "typescript": "^5.7.3"
+    "typescript": "5.7.3"
   }
 }
