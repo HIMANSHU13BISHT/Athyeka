@@ -115,19 +115,19 @@ async function seed() {
 
   // 5 Restaurant Branches (Chain)
   await Branch.insertMany([
-    { branchId: "BR-01", name: "SmartServe Flagship", city: "Downtown", address: "240 Innovation Ave", phone: "+1 555-234-8900" },
-    { branchId: "BR-02", name: "SmartServe Riverside", city: "Westbay", address: "18 Riverfront Promenade", phone: "+1 555-234-8901" },
-    { branchId: "BR-03", name: "SmartServe Sky Lounge", city: "Midtown", address: "900 Tower Plaza, Floor 12", phone: "+1 555-234-8902" },
-    { branchId: "BR-04", name: "SmartServe Garden Café", city: "Eastwood", address: "45 Botanical Way", phone: "+1 555-234-8903" },
-    { branchId: "BR-05", name: "SmartServe Express", city: "Tech Park", address: "12 Cyber Hub Gate 2", phone: "+1 555-234-8904" },
+    { branchId: "BR-01", name: "Athyeka Cafe Flagship", city: "Downtown", address: "240 Innovation Ave", phone: "+1 555-234-8900" },
+    { branchId: "BR-02", name: "Athyeka Cafe Riverside", city: "Westbay", address: "18 Riverfront Promenade", phone: "+1 555-234-8901" },
+    { branchId: "BR-03", name: "Athyeka Cafe Sky Lounge", city: "Midtown", address: "900 Tower Plaza, Floor 12", phone: "+1 555-234-8902" },
+    { branchId: "BR-04", name: "Athyeka Cafe Garden", city: "Eastwood", address: "45 Botanical Way", phone: "+1 555-234-8903" },
+    { branchId: "BR-05", name: "Athyeka Cafe Express", city: "Tech Park", address: "12 Cyber Hub Gate 2", phone: "+1 555-234-8904" },
   ]);
 
-  // Staff accounts (demo credentials)
-  const passwordHash = await bcrypt.hash("smartserve123", 10);
+  // Staff accounts (Athyeka credentials)
+  const passwordHash = await bcrypt.hash("athyeka", 10);
   const [adminUser, receptionUser, kitchenUser, waiter1, waiter2] = await User.insertMany([
     {
-      name: "Elena Vance",
-      email: "admin@smartserve.ai",
+      name: "Athyeka Super Admin",
+      email: "admin@athyeka.com",
       passwordHash,
       role: "SUPER_ADMIN",
       staffCardId: "ID-101",
@@ -136,7 +136,7 @@ async function seed() {
     },
     {
       name: "Nisha Kapoor",
-      email: "reception@smartserve.ai",
+      email: "reception@athyeka.com",
       passwordHash,
       role: "RECEPTION",
       staffCardId: "ID-102",
@@ -145,7 +145,7 @@ async function seed() {
     },
     {
       name: "Chef Marco Bellini",
-      email: "kitchen@smartserve.ai",
+      email: "kitchen@athyeka.com",
       passwordHash,
       role: "KITCHEN",
       staffCardId: "ID-103",
@@ -154,7 +154,7 @@ async function seed() {
     },
     {
       name: "Sam Rivera",
-      email: "waiter@smartserve.ai",
+      email: "waiter@athyeka.com",
       passwordHash,
       role: "WAITER",
       staffCardId: "ID-104",
@@ -163,7 +163,7 @@ async function seed() {
     },
     {
       name: "Aisha Khan",
-      email: "waiter2@smartserve.ai",
+      email: "waiter2@athyeka.com",
       passwordHash,
       role: "WAITER",
       staffCardId: "ID-105",
@@ -537,8 +537,8 @@ async function seed() {
     { _id: `visit-${dateStr}`, seq: visitCounter - 1 },
   ]);
 
-  console.log("[Seed] SmartServe AI database seeded successfully!");
-  console.log("  Users:    5 (admin, reception, kitchen, waiter, waiter2) — password: smartserve123");
+  console.log("[Seed] Athyeka Cafe database seeded successfully!");
+  console.log("  Users:    5 (admin, reception, kitchen, waiter, waiter2 @athyeka.com) — password: athyeka");
   console.log("  Tables:   20");
   console.log("  Menu:     30 items across 5 categories");
   console.log("  Customers:15");
