@@ -6,15 +6,15 @@ import { Cpu, ArrowRight, ShieldCheck, Camera, Hand, BarChart3 } from "lucide-re
 import { useAuth } from "@/context/AuthContext";
 
 const DEMO_ACCOUNTS = [
-  { label: "Super Admin", email: "admin@smartserve.ai", desc: "Full ecosystem & analytics" },
-  { label: "Reception", email: "reception@smartserve.ai", desc: "Arrivals, queue & tables" },
-  { label: "Kitchen KDS", email: "kitchen@smartserve.ai", desc: "Live order preparation" },
-  { label: "Waiter / Staff", email: "waiter@smartserve.ai", desc: "Gesture alerts & serving" },
+  { label: "Super Admin", email: "admin@athyeka.com", desc: "Full ecosystem & analytics" },
+  { label: "Reception", email: "reception@athyeka.com", desc: "Arrivals, queue & tables" },
+  { label: "Kitchen KDS", email: "kitchen@athyeka.com", desc: "Live order preparation" },
+  { label: "Waiter / Staff", email: "waiter@athyeka.com", desc: "Gesture alerts & serving" },
 ];
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("admin@smartserve.ai");
-  const [password, setPassword] = useState("smartserve123");
+  const [email, setEmail] = useState("admin@athyeka.com");
+  const [password, setPassword] = useState("athyeka");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const { login, defaultRouteForRole } = useAuth();
@@ -141,7 +141,7 @@ export default function LoginPage() {
 
           <div className="space-y-2.5">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Quick Demo Role Switcher (password: smartserve123)
+              Quick Demo Role Switcher (password: athyeka)
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               {DEMO_ACCOUNTS.map((acc) => (
@@ -150,7 +150,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => {
                     setEmail(acc.email);
-                    setPassword("smartserve123");
+                    setPassword("athyeka");
                   }}
                   className={`rounded-xl border p-3 text-left transition ${
                     email === acc.email
